@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101510">
+  <title>Bottify – Minecraft Bot Manager</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #101510;
+      color: #f1f5f1;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px;
+      border-bottom: 1px solid #293329;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 25px; font-weight: bold; }
+    .green { color: #65e66b; }
+    main {
+      max-width: 950px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+    .card {
+      background: #1a231b;
+      border: 1px solid #304032;
+      border-radius: 14px;
+      padding: 22px;
+      margin: 18px 0;
+    }
+    button {
+      background: #65e66b;
+      color: #101510;
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      background: #101510;
+      color: white;
+      border: 1px solid #405140;
+      border-radius: 8px;
+    }
+    .status { color: #65e66b; }
+    .muted { color: #9ba99b; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🟩 Bottify<span class="green">.</span></div>
+    <span class="muted">Minecraft Manager</span>
+  </header>
+
+  <main>
+    <h1>Dein Minecraft-Netzwerk.</h1>
+    <p class="muted">Verwalte deine Bots zentral an einem Ort.</p>
+
+    <div class="card">
+      <h2>Server verbinden</h2>
+      <label for="server">Minecraft-Serveradresse</label>
+      <input id="server" placeholder="play.example.de">
+      <button onclick="saveServer()">Server speichern</button>
+      <p id="message" class="muted">Noch kein Server konfiguriert.</p>
+    </div>
+
+    <div class="card">
+      <h2>Bot-Übersicht</h2>
+      <h1 id="count">0</h1>
+      <p class="muted">Registrierte Bots</p>
+      <p class="status">● Dashboard bereit</p>
+      <p class="muted">Echte Minecraft-Verbindungen folgen in der Backend-Integration.</p>
+    </div>
+
+    <div class="card">
+      <h2>Entwicklungsstatus</h2>
+      <p>✓ Bottify-Dashboard</p>
+      <p>✓ Server-Eingabe</p>
+      <p>○ Minecraft-Backend</p>
+      <p>○ Bot-Verwaltung</p>
+      <p>○ KI-Steuerung</p>
+    </div>
+  </main>
+
+  <script>
+    function saveServer() {
+      const server = document.getElementById("server").value.trim();
+      const message = document.getElementById("message");
+
+      if (!server) {
+        message.textContent = "Bitte gib eine Serveradresse ein.";
+        return;
+      }
+
+      message.textContent =
+        "Serveradresse eingegeben: " + server +
+        " (noch nicht mit Minecraft verbunden)";
+    }
+  </script>
+</body>
+</html>
